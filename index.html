@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Meu Primeiro Site</title>
+    <style>
+        body {background-color: #1a1a2e;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            padding: 40px;
+        }
+        h1 {
+            color:#e94560;}
+         h2 {color:blue}
+         a {color:aqua;}
+         p {
+            color:azure;
+         }
+         img { 
+             border-radius: 0;
+         }
+         button { 
+      background-color: #e94560;
+      color: white;
+      border: nome;
+      padding: 12px 30px;
+      font-size: 22px;
+      border-radius: 25px;
+      margin-top: 20px;
+      cursor: pointer;
+         }
+         h3 {
+            color: #e94560;
+            font-size: 22px;
+            margin-top: 40px
+          }
+          hr {
+            border: 1px solid #e94560;
+            width: 50%;
+            margin: 30px auto;
+
+          }
+          footer {
+            margin-top: 40px;
+            color: #555577;
+            font-size: 13px;
+
+          }
+          .fotos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            margin: 20px 0;
+          }
+
+          .foto-perfil {
+            width: 260px;
+            height: 260px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 4px solid #e94560;
+          }
+
+          .foto-extra {
+            width: 210px;
+            height: 210px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 3px solid #e94560;
+          }
+
+      #lightbox {
+         display: none;
+         position: fixed;
+         top: 0;
+         left: 0;
+         width: 100%;
+         height: 100%;
+         background: rgba(0,0,0,0,9);
+         justify-content: center;
+         align-items: center;
+         cursor: pointer;
+         z-index: 999;
+      }
+
+      #lightbox img {
+         max-width: 90%;
+         max-height: 90%;
+         border-radius: 10px;
+      }
+
+      #fechar {
+         position: absolute;
+         top: 20px;
+         right: 30px;
+         font-size: 40px;
+         color: white;
+         cursor: pointer;
+      }
+
+      #seta-esq, #seta-dir {
+         font-size: 50px;
+         color: white;
+         cursor: pointer;
+         padding: 20px;
+
+      }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+   <div id="lightbox">
+   <spam id="fechar">X</spam>
+   <span id="seta-esq"><</span>
+   <img id="lightbox-img">
+   <span id="seta-dir">></span>
+   
+</div>
+
+ <h1>Olá, eu sou André</h1>
+    <div class="fotos">
+      <img src="nitro.jpg.jpeg" class="foto-extra">
+      <img src="seahawks.jpg.jpeg" class="foto-perfil">
+      <img src="huskies.jpg.jpeg" class="foto-extra">
+    </div>
+</div>
+    <p>Death Stranding da vida real  |  Seattle, WA</p>
+ <a href="https://www.instagram.com/itsandre_f/">
+   <button> Me siga no Instagram </button>
+</a>
+<h3> O que faço quando não estou sendo Norman Reedus</h3>
+ <p>🎬 Cinema &nbsp;|&nbsp; 🏎️ Corrida &nbsp;|&nbsp; 🥊 UFC</p>
+<p>🏈 Football Universitário &nbsp;|&nbsp; ⚾ Baseball</p>
+<p>🍕 Pizza &nbsp;|&nbsp; 🍖 Churrasco</p>
+<footer>© André Felipe - WA</footer>
+
+<script>
+   const fotos = document.querySelectorAll('.fotos img');
+   const lightbox = document.getElementById('lightbox');
+   const lightboxImg = document.getElementById('lightbox-img');
+   const fechar= document.getElementById('fechar');
+   const setaEsq = document.getElementById('seta-esq');
+   const setaDir = document.getElementById('seta-dir');
+   let indiceAtual = 0;
+   const listFotos = Array.from(fotos);
+
+   fotos.forEach((foto, i) => {
+      foto.addEventListener('click', function(e) {
+         e.stopPropagation();
+         indiceAtual = i;
+         lightbox.style.display = 'flex';
+         lightboxImg.src = this.src;
+      });
+   });
+
+   fechar.addEventListener('click', function(e) {
+      e.stopPropagation();
+      lightbox.style.display = 'none';
+   });
+   setaDir.addEventListener('click' , function(e) {
+      e.stopPropagation();
+      indiceAtual = (indiceAtual + 1) % listFotos.length;
+      lightboxImg.src = listFotos[indiceAtual].src;
+      });
+
+      setaEsq.addEventListener('click', function(e) {
+         e.stopImmediatePropagation();
+         indiceAtual = (indiceAtual - 1 + listFotos.length) % listFotos.length;
+         lightboxImg.src = listFotos[indiceAtual].src;
+      });
+
+      lightbox.addEventListener('click', function() {
+         lightbox.style.display = 'none';
+      });
+</script>
